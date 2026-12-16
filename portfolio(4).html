@@ -5,83 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grace Mwikali | Portfolio</title>
 <meta name="description" content="Personal portfolio of Grace Mwikali, an Information Technology student at Kirinyaga University.">
+<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F7F9;--surface:#fff;--ink:#14213D;--muted:#5B667A;--line:#DDE2EA;--accent:#2745E8;--accent-ink:#fff;--soft:#E6EBFF}
-:root[data-theme="dark"]{--bg:#0E1424;--surface:#16203A;--ink:#EEF1F8;--muted:#9AA6BE;--line:#27324F;--accent:#8EA2FF;--accent-ink:#0E1424;--soft:#1D2950}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:'Work Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
-h1,h2,h3{font-family:'Bricolage Grotesque','Work Sans',sans-serif;line-height:1.1;letter-spacing:-.02em}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;text-decoration:none;font-size:1.15rem}
-.links{display:flex;gap:18px;align-items:center;overflow-x:auto}
-.links a{text-decoration:none;font-size:.95rem;color:var(--muted);white-space:nowrap}
-.links a:hover{color:var(--ink)}
-#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-.hero{padding:72px 0 56px}
-.hero h1{font-size:clamp(3rem,11vw,6.5rem);font-weight:800;max-width:11ch}
-.hero .role{margin-top:22px;font-size:1.2rem;color:var(--muted);max-width:34ch}
-.hero .role b{color:var(--ink);font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;font-family:inherit;font-size:1rem}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn:hover{transform:translateY(-2px)}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:28px}
-.about{display:grid;gap:32px}
-.about p+p{margin-top:14px}
-.facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.facts dt{font-weight:600;font-size:.9rem;color:var(--muted)}
-.facts dd{margin:0 0 14px}
-.facts dd:last-child{margin:0}
-.skills{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.skill-group h3{font-size:1.2rem;margin-bottom:14px}
-.skill{margin-bottom:12px}
-.skill span{display:flex;justify-content:space-between;font-size:.92rem}
-.bar{height:8px;background:var(--soft);border-radius:8px;margin-top:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.filters button{font:inherit;font-size:.92rem;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.projects{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.project[hidden]{display:none}
-.project h3{font-size:1.35rem}
-.project p{color:var(--muted);font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
-.tags li{font-size:.8rem;background:var(--soft);padding:3px 11px;border-radius:999px}
-.project a.link{margin-top:auto;font-weight:600;color:var(--accent)}
-.timeline{list-style:none;padding:0;border-left:3px solid var(--accent);margin-left:6px}
-.timeline li{padding:0 0 28px 22px;position:relative}
-.timeline li::before{content:"";position:absolute;left:-10px;top:7px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.timeline small{color:var(--muted);font-size:.88rem}
-.timeline h3{font-size:1.2rem;margin:2px 0}
-form{display:grid;gap:16px;max-width:560px}
-label{font-weight:600;font-size:.92rem;display:grid;gap:6px}
-input,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-.contact-links{margin-top:26px;display:flex;flex-wrap:wrap;gap:20px}
-.contact-links a{font-weight:600}
-footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-.hero{display:grid;gap:44px;align-items:center}
-.photo{position:relative;margin:0;width:100%;max-width:360px;justify-self:center}
-.photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border-radius:22px;background:var(--soft);border:2px solid var(--accent)}
-.photo img{position:relative;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:22px}
-.photo.small{max-width:300px;margin:0 0 34px}
-.zig{height:24px;background-repeat:repeat-x;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='none' stroke-width='2.5'%3E%3Cpolyline stroke='%232BA5E6' points='0,5 6,1 12,5 18,1 24,5'/%3E%3Cpolyline stroke='%23F06FA9' points='0,13 6,9 12,13 18,9 24,13'/%3E%3Cpolyline stroke='%2336B35A' points='0,21 6,17 12,21 18,17 24,21'/%3E%3C/g%3E%3C/svg%3E")}
-.hero{padding-bottom:64px}
-@media(min-width:800px){.hero{grid-template-columns:1.25fr 1fr}}
-@media(min-width:800px){.about{grid-template-columns:1.6fr 1fr}}
-@media(prefers-reduced-motion:no-preference){.hero h1,.hero .role,.btns{animation:rise .7s both}.hero .role{animation-delay:.12s}.btns{animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
-</style>
+nology</b> student at Kirinyaga University, building clean, useful web applications and learning C++.</p>
+      <div class="btns">
 </head>
 <body>
 <header>
@@ -100,8 +28,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="wrap hero">
     <div>
       <h1>Grace Mwikali</h1>
-      <p class="role"><b>Information Technology</b> student at Kirinyaga University, building clean, useful web applications and learning C++.</p>
-      <div class="btns">
+      <p class="role"><b>Information Tech
         <a class="btn" href="#projects">See my projects</a>
         <a class="btn alt" href="#contact">Get in touch</a>
       </div>
@@ -212,27 +139,6 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </main>
 
 <footer><div class="wrap">&copy; <span id="y"></span> Grace Mwikali. Built with HTML, CSS and JavaScript.</div></footer>
-
-<script>
-document.getElementById('y').textContent=new Date().getFullYear();
-// Theme toggle
-var root=document.documentElement,tb=document.getElementById('theme');
-function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('theme',t)}catch(e){}}
-var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-tb.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')};
-// Project filter
-var fb=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.project');
-fb.forEach(function(b){b.onclick=function(){
-  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  ps.forEach(function(p){p.hidden=!(b.dataset.f==='all'||p.dataset.cat===b.dataset.f)});
-}});
-// Contact form opens the visitor's email app
-document.getElementById('cf').onsubmit=function(ev){
-  ev.preventDefault();
-  var n=document.getElementById('n').value,e=document.getElementById('e').value,m=document.getElementById('m').value;
-  location.href='mailto:gracenthiwa6@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nReply to: '+e);
-};
-</script>
+<script src="script.js"></script>
 </body>
 </html>
