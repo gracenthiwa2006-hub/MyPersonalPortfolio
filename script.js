@@ -1,20 +1,140 @@
 
-document.getElementById('y').textContent=new Date().getFullYear();
-// Theme toggle
-var root=document.documentElement,tb=document.getElementById('theme');
-function setTheme(t){root.setAttribute('data-theme',t);tb.textContent=t==='dark'?'Light mode':'Dark mode';try{localStorage.setItem('theme',t)}catch(e){}}
-var saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-tb.onclick=function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')};
-// Project filter
-var fb=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.project');
-fb.forEach(function(b){b.onclick=function(){
-  fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  ps.forEach(function(p){p.hidden=!(b.dataset.f==='all'||p.dataset.cat===b.dataset.f)});
-}});
-// Contact form opens the visitor's email app
-document.getElementById('cf').onsubmit=function(ev){
-  ev.preventDefault();
-  var n=document.getElementById('n').value,e=document.getElementById('e').value,m=document.getElementById('m').value;
-  location.href='mailto:gracenthiwa6@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\nReply to: '+e);
-};
+// ================================
+// GRACE MWIKALI PORTFOLIO JAVASCRIPT
+// ================================
+
+
+// 1. DARK MODE TOGGLE
+
+const themeButton = document.getElementById("theme");
+
+themeButton.addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        themeButton.textContent = "Light mode";
+    } else {
+        themeButton.textContent = "Dark mode";
+    }
+});
+
+
+// 2. PROJECT FILTERING
+
+const filterButtons = document.querySelectorAll(".filters button");
+const projects = document.querySelectorAll(".project");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        // Remove active state from all buttons
+        filterButtons.forEach(btn => {
+            btn.setAttribute("aria-pressed", "false");
+        });
+
+        // Activate selected button
+        this.setAttribute("aria-pressed", "true");
+
+        const filter = this.dataset.f;
+
+        // Show or hide projects
+        projects.forEach(project => {
+
+            const category = project.dataset.cat;
+
+            if (filter === "all" || category === filter) {
+                project.style.display = "block";
+            } else {
+                project.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+
+
+// 3. AUTOMATIC FOOTER YEAR
+
+const yearElement = document.getElementById("y");
+
+yearElement.textContent = new Date().getFullYear();
+
+
+// 4. CONTACT FORM
+
+const contactForm = document.getElementById("cf");
+
+contactForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Get form values
+    const name = document.getElementById("n").value.trim();
+    const email = document.getElementById("e").value.trim();
+    const message = document.getElementById("m").value.trim();
+
+    // Validate empty fields
+    if (name === "" || email === "" || message === "") {
+        alert("Please fill in all the fields.");
+        return;
+    }
+
+    // Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    // Prepare email
+    const subject = encodeURIComponent(
+        "Portfolio Contact from " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    // Open user's email application
+    const mailtoLink =
+        "mailto:gracenthiwa6@gmail.com" +
+        "?subject=" + subject +
+        "&body=" + body;
+
+    window.location.href = mailtoLink;
+
+    alert("Your email application is opening. Please send the message there.");
+
+    // Reset form
+    contactForm.reset();
+
+});
+
+
+// 5. SMOOTH SCROLLING
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", function (event) {
+
+        const target = document.querySelector(
+            this.getAttribute("href")
+        );
+
+        if (target) {
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+    });
+
+});
